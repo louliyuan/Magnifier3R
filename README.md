@@ -1,10 +1,12 @@
-# Magnifier
+# Magnifier3R
 
-**Magnifier: A Feed-Forward Framework for Real-World Ultra-High-Resolution 3D Reconstruction**
+**Magnifier3R: A Feed-Forward 3R Framework for Ultra High-Resolution Aerial Imagery**
 
 **[Project Page](https://louliyuan.github.io/Magnifier/)** · **[GitHub Repository](https://github.com/louliyuan/Magnifier)**
 
-Official PyTorch implementation of **Magnifier**, a feed-forward framework for
+Latest code will be available soon.
+
+Official PyTorch implementation of **Magnifier3R**, a feed-forward framework for
 real-world ultra-high-resolution 3D reconstruction built on
 [VGGT-Ω](https://github.com/facebookresearch/vggt-omega). It implements the
 two-stage pipeline with Tile-Wise Alternating Attention (`19G5R` TWAA):
