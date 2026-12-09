@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Magnifier | Ultra-High-Resolution 3D Reconstruction</title>
+  <title>Magnifier3R: A Feed-Forward 3R Framework for Ultra High-Resolution Aerial Imagery</title>
   <meta name="description" content="Magnifier: A Feed-Forward Framework for Real-World Ultra-High-Resolution 3D Reconstruction with Tile-Wise Alternating Attention (TWAA).">
-  <meta property="og:title" content="Magnifier: Ultra-High-Resolution 3D Reconstruction">
+  <meta property="og:title" content="Magnifier3R: A Feed-Forward 3R Framework for Ultra High-Resolution Aerial Imagery">
   <meta property="og:description" content="Feed-forward 3D reconstruction up to 14K and 20K resolution via Tile-Wise Alternating Attention (19G5R TWAA).">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f3d75'/%3E%3Cstop offset='1' stop-color='%23b8336a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cline x1='38' y1='38' x2='50' y2='50' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -39,7 +39,7 @@
   <section class="hero">
     <div class="container">
       <h1 class="publication-title">
-        <span class="brand-serif">Magnifier</span>: A Feed-Forward Framework for Real-World Ultra-High-Resolution 3D Reconstruction
+        <span class="brand-serif">Magnifier3R</span>: A Feed-Forward 3R Framework for Ultra High-Resolution Aerial Imagery
       </h1>
       <div class="publication-authors">
         <span class="author-block"><a href="https://github.com/louliyuan" target="_blank" rel="noopener">Liyuan Lou</a><sup>*</sup>,</span>
@@ -701,100 +701,209 @@
     </div>
   </section>
 
-  <!-- 6. QUANTITATIVE & ETH3D RESULTS -->
+  <!-- 6. QUANTITATIVE RESULTS -->
   <section class="section" id="results">
     <div class="container container-wide">
       <h2 class="section-title">Quantitative Benchmark Results</h2>
       <p class="section-subtitle">
-        Evaluated on high-resolution multi-view and stereo benchmarks (ETH3D 6K, Booster 4K, Middlebury 2014). Best results are shown in <strong>bold</strong>, second-best are <u>underlined</u>.
+        Evaluated on four ultra-high-resolution aerial benchmarks (Toronto, Vaihingen, Dortmund, and Austria) in the main paper, and standard high-resolution benchmarks (ETH3D, Booster, Middlebury 2014) in the appendix. Best results are shown in <strong>bold</strong>, second-best are <u>underlined</u>.
       </p>
 
       <div class="control-bar">
         <div class="tab-group">
-          <button type="button" class="tab-btn is-active" data-table-tab="depth">Table 1 · Depth Estimation</button>
-          <button type="button" class="tab-btn" data-table-tab="point">Table 2 · 3D Point Map</button>
-          <button type="button" class="tab-btn" data-table-tab="pose">Table 3 · Camera Pose</button>
+          <button type="button" class="tab-btn is-active" data-table-tab="main">Main Paper · UHR Aerial Benchmarks</button>
+          <button type="button" class="tab-btn" data-table-tab="appendix">Appendix · ETH3D, Booster &amp; Middlebury</button>
         </div>
       </div>
 
-      <!-- Table 1: Depth -->
-      <div class="table-card table-panel" data-table-panel="depth">
-        <table class="bench-table">
-          <thead>
-            <tr>
-              <th class="lalign" rowspan="2">Method</th>
-              <th colspan="3">ETH3D (6K)</th>
-              <th colspan="3">Booster (4K)</th>
-            </tr>
-            <tr>
-              <th>AbsRel ↓</th><th>RMSE ↓</th><th>δ₁ ↑</th>
-              <th>AbsRel ↓</th><th>RMSE ↓</th><th>δ₁ ↑</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="lalign">PatchRefiner (PR)</td><td>0.1011</td><td>1.1995</td><td>88.83%</td><td>0.0817</td><td>0.1584</td><td>92.28%</td></tr>
-            <tr><td class="lalign">π³</td><td class="second">0.0609</td><td>0.8613</td><td>94.21%</td><td>0.0285</td><td>0.0781</td><td>98.19%</td></tr>
-            <tr><td class="lalign">Depth Anything 3 (Giant)</td><td>0.0727</td><td>0.7875</td><td>94.24%</td><td class="second">0.0283</td><td class="second">0.0556</td><td class="second">99.04%</td></tr>
-            <tr><td class="lalign">URGT</td><td>0.0776</td><td>1.0031</td><td>91.45%</td><td>0.0285</td><td>0.0609</td><td>99.02%</td></tr>
-            <tr><td class="lalign">VGGT</td><td>0.0722</td><td>0.7090</td><td>94.21%</td><td>0.0364</td><td>0.0808</td><td>96.84%</td></tr>
-            <tr><td class="lalign">VGGT-Ω</td><td>0.0659</td><td class="second">0.6275</td><td class="second">95.05%</td><td>0.0370</td><td>0.1319</td><td>97.12%</td></tr>
-            <tr class="ours"><td class="lalign">Magnifier (Ours)</td><td class="best">0.0347</td><td class="best">0.4178</td><td class="best">98.37%</td><td class="best">0.0138</td><td class="best">0.0330</td><td class="best">99.68%</td></tr>
-          </tbody>
-        </table>
+      <!-- Main Paper Tables -->
+      <div class="table-panel" data-table-panel="main">
+        <!-- Table 1: Ultra-High-Resolution Depth Estimation -->
+        <div class="table-card" style="margin-bottom: 20px;">
+          <p class="figure-caption" style="margin-top: 0; margin-bottom: 12px;">
+            <strong>Table 1. Ultra-High-Resolution Depth Estimation</strong> on Toronto, Vaihingen, and Austria benchmarks. Best and second-best results are highlighted in <strong>bold</strong> and <u>underlined</u>, respectively. PR and DA3 denote PatchRefiner and DepthAnything3.
+          </p>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="lalign" rowspan="2">Method</th>
+                <th colspan="3">Toronto</th>
+                <th colspan="3">Vaihingen</th>
+                <th colspan="3">Austria</th>
+              </tr>
+              <tr>
+                <th>AbsRel ↓</th><th>RMSE ↓</th><th>δ<sub>0.25</sub> ↑</th>
+                <th>AbsRel ↓</th><th>RMSE ↓</th><th>δ<sub>0.25</sub> ↑</th>
+                <th>AbsRel ↓</th><th>RMSE ↓</th><th>δ<sub>0.25</sub> ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="lalign">PR</td><td>0.0098</td><td>27.86</td><td>97.20%</td><td>0.0099</td><td>11.79</td><td>88.00%</td><td>0.0502</td><td>89.94</td><td>29.62%</td></tr>
+              <tr><td class="lalign">URGT</td><td>0.0091</td><td>25.43</td><td>97.58%</td><td>0.0118</td><td>14.02</td><td>83.91%</td><td>0.0262</td><td>48.21</td><td>41.08%</td></tr>
+              <tr><td class="lalign">MASt3R</td><td>0.0092</td><td>25.22</td><td>97.75%</td><td>0.0090</td><td>12.49</td><td>91.11%</td><td>0.0183</td><td>42.58</td><td>58.40%</td></tr>
+              <tr><td class="lalign">MapAnything</td><td>0.0090</td><td>24.62</td><td>97.76%</td><td>0.0097</td><td>11.47</td><td>88.80%</td><td>0.0168</td><td>29.66</td><td>51.70%</td></tr>
+              <tr><td class="lalign">π³</td><td class="second">0.0083</td><td>22.56</td><td>98.14%</td><td class="second">0.0068</td><td class="second">8.28</td><td class="second">96.02%</td><td>0.0103</td><td>18.38</td><td>64.92%</td></tr>
+              <tr><td class="lalign">DA3</td><td>0.0090</td><td>24.33</td><td>97.94%</td><td>0.0079</td><td>9.50</td><td>93.24%</td><td>0.0119</td><td>21.75</td><td>59.61%</td></tr>
+              <tr><td class="lalign">VGGT</td><td>0.0085</td><td>23.05</td><td>98.05%</td><td>0.0082</td><td>9.90</td><td>91.48%</td><td>0.0116</td><td>20.81</td><td>63.81%</td></tr>
+              <tr><td class="lalign">VGGT-Ω</td><td>0.0084</td><td class="second">22.15</td><td class="second">98.48%</td><td>0.0072</td><td>8.56</td><td>95.68%</td><td class="second">0.0096</td><td class="second">13.06</td><td class="second">74.81%</td></tr>
+              <tr class="ours"><td class="lalign">Magnifier3R (Ours)</td><td class="best">0.0077</td><td class="best">21.28</td><td class="best">99.81%</td><td class="best">0.0067</td><td class="best">7.95</td><td class="best">99.53%</td><td class="best">0.0074</td><td class="best">12.95</td><td class="best">74.93%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table 2: Camera Pose Estimation -->
+        <div class="table-card" style="margin-bottom: 20px;">
+          <p class="figure-caption" style="margin-top: 0; margin-bottom: 12px;">
+            <strong>Table 2. Camera Pose Estimation</strong> on Toronto, Vaihingen, and Dortmund benchmarks (in %). Best and second-best results are highlighted in <strong>bold</strong> and <u>underlined</u>, respectively. DA3 is short for DepthAnything3.
+          </p>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="lalign" rowspan="2">Method</th>
+                <th colspan="2">Toronto</th>
+                <th colspan="2">Vaihingen</th>
+                <th colspan="2">Dortmund</th>
+              </tr>
+              <tr>
+                <th>AUC@1° ↑</th><th>AUC@10° ↑</th>
+                <th>AUC@1° ↑</th><th>AUC@10° ↑</th>
+                <th>AUC@1° ↑</th><th>AUC@10° ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="lalign">MASt3R</td><td>14.29</td><td>68.57</td><td>0.00</td><td>0.00</td><td>12.90</td><td>50.97</td></tr>
+              <tr><td class="lalign">MapAnything</td><td class="second">71.43</td><td class="second">97.14</td><td>20.00</td><td>60.00</td><td>0.00</td><td>48.06</td></tr>
+              <tr><td class="lalign">π³</td><td class="second">71.43</td><td class="second">97.14</td><td>20.00</td><td>80.00</td><td>6.45</td><td>62.26</td></tr>
+              <tr><td class="lalign">DA3</td><td class="second">71.43</td><td class="second">97.14</td><td>0.00</td><td>16.00</td><td>9.68</td><td>56.45</td></tr>
+              <tr><td class="lalign">VGGT</td><td>57.14</td><td>94.29</td><td>20.00</td><td>79.00</td><td>0.00</td><td>50.65</td></tr>
+              <tr><td class="lalign">VGGT-Ω</td><td class="best">100.00</td><td class="best">100.00</td><td class="second">30.00</td><td class="second">86.00</td><td class="second">35.48</td><td class="second">76.45</td></tr>
+              <tr class="ours"><td class="lalign">Magnifier3R (Ours)</td><td class="best">100.00</td><td class="best">100.00</td><td class="best">50.00</td><td class="best">88.00</td><td class="best">41.94</td><td class="best">77.42</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table 3: Point Map Estimation -->
+        <div class="table-card">
+          <p class="figure-caption" style="margin-top: 0; margin-bottom: 12px;">
+            <strong>Table 3. Point Map Estimation</strong> on Toronto, Vaihingen, and Austria (PhotoScan pseudo-GT) in meters. Best and second-best results are highlighted in <strong>bold</strong> and <u>underlined</u>, respectively. DA3 is short for DepthAnything3.
+          </p>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="lalign" rowspan="2">Method</th>
+                <th colspan="2">Toronto</th>
+                <th colspan="2">Vaihingen</th>
+                <th colspan="2">Austria</th>
+              </tr>
+              <tr>
+                <th>Acc. ↓</th><th>Comp. ↓</th>
+                <th>Acc. ↓</th><th>Comp. ↓</th>
+                <th>Acc. ↓</th><th>Comp. ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="lalign">MASt3R</td><td>20.602</td><td>16.634</td><td>41.189</td><td>29.712</td><td>20.563</td><td>15.650</td></tr>
+              <tr><td class="lalign">MapAnything</td><td>7.738</td><td>12.083</td><td>6.578</td><td>7.336</td><td>9.033</td><td>8.674</td></tr>
+              <tr><td class="lalign">π³</td><td>7.305</td><td>11.006</td><td>5.596</td><td>6.249</td><td class="second">7.965</td><td>7.193</td></tr>
+              <tr><td class="lalign">DA3</td><td>8.059</td><td>12.382</td><td>15.470</td><td>13.612</td><td>27.416</td><td>25.036</td></tr>
+              <tr><td class="lalign">VGGT</td><td>7.550</td><td>12.368</td><td class="best">4.086</td><td>53.546</td><td>9.982</td><td class="second">6.552</td></tr>
+              <tr><td class="lalign">VGGT-Ω</td><td class="second">6.943</td><td class="second">9.959</td><td>5.468</td><td class="second">5.626</td><td>8.066</td><td>6.613</td></tr>
+              <tr class="ours"><td class="lalign">Magnifier3R (Ours)</td><td class="best">6.659</td><td class="best">7.860</td><td class="second">4.932</td><td class="best">5.498</td><td class="best">6.467</td><td class="best">6.101</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- Table 2: Point Map -->
-      <div class="table-card table-panel is-hidden" data-table-panel="point">
-        <table class="bench-table">
-          <thead>
-            <tr>
-              <th class="lalign" rowspan="2">Method</th>
-              <th colspan="2">ETH3D</th>
-              <th colspan="2">Booster</th>
-              <th colspan="2">Middlebury</th>
-            </tr>
-            <tr>
-              <th>Acc. ↓</th><th>Comp. ↓</th>
-              <th>Acc. ↓</th><th>Comp. ↓</th>
-              <th>Acc. ↓</th><th>Comp. ↓</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="lalign">MASt3R</td><td>0.791</td><td>0.925</td><td>0.050</td><td>0.054</td><td>0.062</td><td>0.056</td></tr>
-            <tr><td class="lalign">MapAnything</td><td class="second">0.131</td><td class="second">0.162</td><td>0.031</td><td>0.028</td><td>0.059</td><td>0.055</td></tr>
-            <tr><td class="lalign">π³</td><td>0.152</td><td>0.185</td><td class="second">0.024</td><td class="second">0.025</td><td>0.055</td><td>0.055</td></tr>
-            <tr><td class="lalign">Depth Anything 3 (Giant)</td><td>0.230</td><td>0.189</td><td>0.027</td><td class="second">0.025</td><td class="second">0.044</td><td class="second">0.041</td></tr>
-            <tr><td class="lalign">VGGT</td><td>0.454</td><td>0.906</td><td>0.032</td><td>0.027</td><td>0.068</td><td>0.071</td></tr>
-            <tr><td class="lalign">VGGT-Ω</td><td class="best">0.130</td><td>0.168</td><td>0.031</td><td>0.040</td><td>0.049</td><td>0.042</td></tr>
-            <tr class="ours"><td class="lalign">Magnifier (Ours)</td><td class="second">0.131</td><td class="best">0.161</td><td class="best">0.014</td><td class="best">0.013</td><td class="best">0.034</td><td class="best">0.029</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <!-- Appendix Tables: ETH3D, Booster, Middlebury -->
+      <div class="table-panel is-hidden" data-table-panel="appendix">
+        <!-- Appendix Table 1: Depth -->
+        <div class="table-card" style="margin-bottom: 20px;">
+          <p class="figure-caption" style="margin-top: 0; margin-bottom: 12px;">
+            <strong>Appendix Table 1. Depth Estimation</strong> on ETH3D and Booster benchmarks. Best and second-best results are highlighted in <strong>bold</strong> and <u>underlined</u>, respectively. PR and DA3 are short for PatchRefiner and DepthAnything3.
+          </p>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="lalign" rowspan="2">Method</th>
+                <th colspan="3">ETH3D</th>
+                <th colspan="3">Booster</th>
+              </tr>
+              <tr>
+                <th>AbsRel ↓</th><th>RMSE ↓</th><th>δ₁ ↑</th>
+                <th>AbsRel ↓</th><th>RMSE ↓</th><th>δ₁ ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="lalign">PR</td><td>0.1011</td><td>1.1995</td><td>88.83%</td><td>0.0817</td><td>0.1584</td><td>92.28%</td></tr>
+              <tr><td class="lalign">π³</td><td class="second">0.0609</td><td>0.8613</td><td>94.21%</td><td>0.0285</td><td>0.0781</td><td>98.19%</td></tr>
+              <tr><td class="lalign">DA3</td><td>0.0727</td><td>0.7875</td><td>94.24%</td><td class="second">0.0283</td><td class="second">0.0556</td><td class="second">99.04%</td></tr>
+              <tr><td class="lalign">URGT</td><td>0.0776</td><td>1.0031</td><td>91.45%</td><td>0.0285</td><td>0.0609</td><td>99.02%</td></tr>
+              <tr><td class="lalign">VGGT</td><td>0.0722</td><td>0.7090</td><td>94.21%</td><td>0.0364</td><td>0.0808</td><td>96.84%</td></tr>
+              <tr><td class="lalign">VGGT-Ω</td><td>0.0659</td><td class="second">0.6275</td><td class="second">95.05%</td><td>0.0370</td><td>0.1319</td><td>97.12%</td></tr>
+              <tr class="ours"><td class="lalign">Magnifier3R (Ours)</td><td class="best">0.0347</td><td class="best">0.4178</td><td class="best">98.37%</td><td class="best">0.0138</td><td class="best">0.0330</td><td class="best">99.68%</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      <!-- Table 3: Camera Pose -->
-      <div class="table-card table-panel is-hidden" data-table-panel="pose">
-        <table class="bench-table">
-          <thead>
-            <tr>
-              <th class="lalign" rowspan="2">Method</th>
-              <th colspan="2">ETH3D</th>
-              <th colspan="2">Booster</th>
-            </tr>
-            <tr>
-              <th>AUC@3° ↑</th><th>AUC@30° ↑</th>
-              <th>AUC@3° ↑</th><th>AUC@30° ↑</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="lalign">MASt3R</td><td>36.11%</td><td>69.06%</td><td>52.63%</td><td>94.12%</td></tr>
-            <tr><td class="lalign">MapAnything</td><td>50.74%</td><td>91.57%</td><td>21.05%</td><td>78.77%</td></tr>
-            <tr><td class="lalign">π³</td><td>43.52%</td><td>83.09%</td><td>38.60%</td><td>91.84%</td></tr>
-            <tr><td class="lalign">Depth Anything 3 (Giant)</td><td>50.04%</td><td>92.70%</td><td class="best">73.68%</td><td class="best">97.28%</td></tr>
-            <tr><td class="lalign">VGGT</td><td>35.56%</td><td>76.72%</td><td>45.61%</td><td>92.46%</td></tr>
-            <tr><td class="lalign">VGGT-Ω</td><td class="best">82.41%</td><td class="best">97.94%</td><td>57.02%</td><td>94.21%</td></tr>
-            <tr class="ours"><td class="lalign">Magnifier (Ours)</td><td class="second">76.48%</td><td class="second">97.07%</td><td class="second">58.27%</td><td class="second">95.36%</td></tr>
-          </tbody>
-        </table>
+        <!-- Appendix Table 2: Camera Pose -->
+        <div class="table-card" style="margin-bottom: 20px;">
+          <p class="figure-caption" style="margin-top: 0; margin-bottom: 12px;">
+            <strong>Appendix Table 2. Camera Pose Estimation</strong> on ETH3D and Booster benchmarks. Best and second-best results are highlighted in <strong>bold</strong> and <u>underlined</u>, respectively. DA3 is short for DepthAnything 3.
+          </p>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="lalign" rowspan="2">Method</th>
+                <th colspan="2">ETH3D</th>
+                <th colspan="2">Booster</th>
+              </tr>
+              <tr>
+                <th>AUC@3° ↑</th><th>AUC@30° ↑</th>
+                <th>AUC@3° ↑</th><th>AUC@30° ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="lalign">MASt3R</td><td>36.11%</td><td>69.06%</td><td>52.63%</td><td>94.12%</td></tr>
+              <tr><td class="lalign">MapAnything</td><td>50.74%</td><td>91.57%</td><td>21.05%</td><td>78.77%</td></tr>
+              <tr><td class="lalign">π³</td><td>43.52%</td><td>83.09%</td><td>38.60%</td><td>91.84%</td></tr>
+              <tr><td class="lalign">DA3</td><td>50.04%</td><td>92.70%</td><td class="best">73.68%</td><td class="best">97.28%</td></tr>
+              <tr><td class="lalign">VGGT</td><td>35.56%</td><td>76.72%</td><td>45.61%</td><td>92.46%</td></tr>
+              <tr><td class="lalign">VGGT-Ω</td><td class="best">82.41%</td><td class="best">97.94%</td><td>57.02%</td><td>94.21%</td></tr>
+              <tr class="ours"><td class="lalign">Magnifier3R (Ours)</td><td class="second">76.48%</td><td class="second">97.07%</td><td class="second">58.27%</td><td class="second">95.36%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Appendix Table 3: Point Map -->
+        <div class="table-card">
+          <p class="figure-caption" style="margin-top: 0; margin-bottom: 12px;">
+            <strong>Appendix Table 3. Point Map Estimation</strong> on ETH3D, Booster, and Middlebury benchmarks. Best and second-best results are highlighted in <strong>bold</strong> and <u>underlined</u>, respectively. DA3 is short for DepthAnything 3.
+          </p>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="lalign" rowspan="2">Method</th>
+                <th colspan="2">ETH3D</th>
+                <th colspan="2">Booster</th>
+                <th colspan="2">Middlebury</th>
+              </tr>
+              <tr>
+                <th>Acc. ↓</th><th>Comp. ↓</th>
+                <th>Acc. ↓</th><th>Comp. ↓</th>
+                <th>Acc. ↓</th><th>Comp. ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="lalign">MASt3R</td><td>0.791</td><td>0.925</td><td>0.050</td><td>0.054</td><td>0.062</td><td>0.056</td></tr>
+              <tr><td class="lalign">MapAnything</td><td class="second">0.131</td><td class="second">0.162</td><td>0.031</td><td>0.028</td><td>0.059</td><td>0.055</td></tr>
+              <tr><td class="lalign">π³</td><td>0.152</td><td>0.185</td><td class="second">0.024</td><td class="second">0.025</td><td>0.055</td><td>0.055</td></tr>
+              <tr><td class="lalign">DA3</td><td>0.230</td><td>0.189</td><td>0.027</td><td class="second">0.025</td><td class="second">0.044</td><td class="second">0.041</td></tr>
+              <tr><td class="lalign">VGGT</td><td>0.454</td><td>0.906</td><td>0.032</td><td>0.027</td><td>0.068</td><td>0.071</td></tr>
+              <tr><td class="lalign">VGGT-Ω</td><td class="best">0.130</td><td>0.168</td><td>0.031</td><td>0.040</td><td>0.049</td><td>0.042</td></tr>
+              <tr class="ours"><td class="lalign">Magnifier3R (Ours)</td><td class="second">0.131</td><td class="best">0.161</td><td class="best">0.014</td><td class="best">0.013</td><td class="best">0.034</td><td class="best">0.029</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -806,7 +915,7 @@
       <div class="bibtex-box">
         <button type="button" id="copyBibBtn" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
         <pre><code id="bibtexCode">@article{lou2026magnifier,
-  title={Magnifier: A Feed-Forward Framework for Real-World Ultra-High-Resolution 3D Reconstruction},
+  title={Magnifier3R: A Feed-Forward 3R Framework for Ultra High-Resolution Aerial Imagery},
   author={Lou, Liyuan and Shen, Zhe and Yu, Yifei and Wang, Xin and Zhan, Zongqian},
   journal={arXiv preprint},
   year={2026}
