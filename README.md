@@ -2,7 +2,7 @@
 
 **Magnifier3R: A Feed-Forward 3R Framework for Ultra High-Resolution Aerial Imagery**
 
-**[Project Page](https://louliyuan.github.io/Magnifier3R/)** · **[GitHub Repository](https://github.com/louliyuan/Magnifier3R)**
+**[Paper (arXiv:2612.24119)](https://arxiv.org/abs/2612.24119)** · **[Project Page](https://louliyuan.github.io/Magnifier3R/)** · **[GitHub Repository](https://github.com/louliyuan/Magnifier3R)**
 
 Latest code will be available soon.
 
